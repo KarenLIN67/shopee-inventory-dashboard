@@ -1,90 +1,15 @@
 # shopee-inventory-dashboard
 
-Scaffolded with Vuetify CLI.
+## GitHub Pages 部署與驗收（實驗 22）
 
-## ❗️ Documentation
+- **GitHub Repo**：https://github.com/KarenLIN67/shopee-inventory-dashboard
+- **GitHub Pages**：https://karenlin67.github.io/shopee-inventory-dashboard/
+- **Actions Run**：https://karenlin67.github.io/shopee-inventory-dashboard/
+- **OpenAPI 規格**：`public/openapi.yaml`
 
-- Primary docs: https://vuetifyjs.com/
-- Getting started guide: https://vuetifyjs.com/en/getting-started/installation/
-- Community support: https://community.vuetifyjs.com/
-- Issue tracker: https://issues.vuetifyjs.com/
-
-## 🧱 Stack
-
-- Framework: Vue 3 + Vite
-- UI Library: Vuetify
-- Language: JavaScript
-- Package manager: npm
-
-## 🧭 Start Here
-
-- Main entry: `src/main.js`
-- Main app component: `src/App.vue`
-- Main styles: `src/styles/`
-- Plugin setup: `src/plugins/`
-
-## 📁 Project Structure
-
-- `src/main.js` — application entry point
-- `src/App.vue` — root component
-- `src/components/` — reusable Vue components
-- `src/plugins/` — plugin registration and setup
-- `src/styles/` — global styles and theme settings
-- `public/` — static public files
-
-## ✨ Enabled Features
-
-- ESLint
-- Vuetify MCP
-- Pinia
-- Vue I18n
-- File Router
-
-## 💿 Install
-
-Use your selected package manager (npm) to install dependencies:
-
-```bash
-npm install
-```
-
-## 🚀 Quick Start
-
-```bash
-npm install
-npm run dev
-```
-
-## 🏗️ Build
-
-```bash
-npm run build
-```
-
-## 🧪 Available Scripts
-
-- `npm run dev`
-- `npm run build`
-- `npm run preview`
-- `npm run lint`
-- `npm run lint:fix`
-
-## 🤖 Vuetify MCP Server
-
-This project is configured with the Vuetify Model Context Protocol (MCP) server.
-To install and configure the MCP server for your favorite IDE (Cursor, Trae, Windsurf, VS Code, Claude Desktop, etc.) run:
-
-```bash
-npx -y @vuetify/mcp-cli
-```
-
-This will open an interactive setup wizard to help you connect your AI assistant to the Vuetify ecosystem.
-
-## 💪 Support Vuetify Development
-
-This project uses Vuetify - an MIT licensed Open Source project. We are glad to welcome contributors and any support for ongoing development:
-
-- Contribute to Vuetify and ecosystem projects: https://github.com/vuetifyjs
-- Request enterprise support: https://support.vuetifyjs.com/
-- Sponsor on GitHub: https://github.com/sponsors/vuetifyjs
-- Support on Open Collective: https://opencollective.com/vuetify
+### 公開站台驗收結果
+- **查詢**：貼上沙箱 token 後，`GET /rest/v1/products` 回傳 `200`，商品列表正常顯示。
+- **新增**：新增測試商品（售價 `199`、庫存 `12`），`POST` 回傳 `201`。
+- **直接開啟與重整回退**：於新分頁開啟詳情頁並加上 `?check=reload#detail`，經 `404.html` 回退後保留完整路徑、Query 與 fragment，重貼 token 可正常讀取商品。
+- **更新與重整**：將庫存修改為 `18`（`PATCH` 回傳 `200`，Query 含 `id=eq.<商品ID>`），重整並重貼 token 後仍顯示 `18`。
+- **刪除**：確認刪除測試商品（`DELETE` 回傳 `200`），重查同 ID 回傳空陣列並顯示「找不到商品。」。
