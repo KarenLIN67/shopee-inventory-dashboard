@@ -40,6 +40,8 @@
     <section>
         <h1 class="text-h4 mb-4">商品列表</h1>
 
+        <v-btn class="mb-4" color="primary" to="/products/create">新增商品</v-btn>
+
         <sandbox-connection />
 
         <p v-if="!token">請先連線沙箱。</p>
