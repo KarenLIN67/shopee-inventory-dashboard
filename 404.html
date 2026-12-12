@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>載入庫存管理系統</title>
+    </head>
+    <body>
+        <p>正在載入，或<a href="%BASE_URL%">返回站台首頁</a>。</p>
+        <script>
+            (() => {
+                const base = '%BASE_URL%'
+                const { pathname, search, hash } = window.location
+                if (pathname === base || !pathname.startsWith(base)) return
+
+                try {
+                    sessionStorage.setItem(`shopee-inventory:redirect:${base}`, pathname + search + hash)
+                } catch {
+                    return
+                }
+                window.location.replace(base)
+            })()
+        </script>
+    </body>
+</html>

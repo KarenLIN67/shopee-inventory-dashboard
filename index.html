@@ -9,6 +9,25 @@
   </head>
   <body>
     <div id="app"></div>
+    <script>
+      (() => {
+        const base = '%BASE_URL%'
+        const key = `shopee-inventory:redirect:${base}`
+        let path
+        try {
+          path = sessionStorage.getItem(key)
+          sessionStorage.removeItem(key)
+        } catch {
+          return
+        }
+
+        if (!path?.startsWith('/') || path.startsWith('//')) return
+        const target = new URL(path, window.location.origin)
+        if (target.origin === window.location.origin && target.pathname.startsWith(base)) {
+          window.history.replaceState(null, '', target.pathname + target.search + target.hash)
+        }
+      })()
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -1,14 +1,12 @@
+import { createPinia } from 'pinia';
 import router from '../router';
 import i18n from './i18n';
-import { createPinia } from 'pinia';
 /**
  * plugins/index.ts
  *
  * Automatically included in `./src/main.ts`
  */
-
 // Types
-
 // Plugins
 import vuetify from './vuetify'
 
