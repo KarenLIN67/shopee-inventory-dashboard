@@ -1,4 +1,3 @@
-import axios from 'axios'
 import { defineStore } from 'pinia'
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { deleteProduct, loadInventory, saveProduct } from '@/api/inventoryReads.js'
@@ -36,16 +35,7 @@ export const useInventoryStore = defineStore('inventory', () => {
         } catch (error_) {
             if (active !== controller) return
 
-            const code = error_.response?.status
-            if (code === 401 || code === 403) {
-                error.value = '沙箱憑證失效或沒有權限，請重新連線。'
-            } else if (code) {
-                error.value = `查詢失敗（HTTP ${code}），請查看 Network 的回應。`
-            } else if (axios.isAxiosError(error_)) {
-                error.value = '連不上 API 或等待逾時，請檢查網路後重試。'
-            } else {
-                error.value = error_.message
-            }
+            error.value = error_.message
             status.value = 'error'
         } finally {
             if (active === controller) active = undefined
@@ -68,14 +58,6 @@ export const useInventoryStore = defineStore('inventory', () => {
             await load()
             if (activeMutation !== controller) throw new Error('沙箱已切換，請重新查詢。')
             return row
-        } catch (error_) {
-            if (error_.response?.status === 409) {
-                throw new Error('商品貨號或分類發生衝突，請檢查欄位後重試。', { cause: error_ })
-            }
-            if (error_.response?.status === 401 || error_.response?.status === 403) {
-                throw new Error('沙箱憑證失效或無權限，請重新連線。', { cause: error_ })
-            }
-            throw error_
         } finally {
             if (activeMutation === controller) {
                 activeMutation = undefined
