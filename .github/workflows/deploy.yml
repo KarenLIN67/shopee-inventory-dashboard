@@ -1,0 +1,78 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.3'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - run: npm ci
+      - run: npm run lint -- src --ignore-pattern '**/*.d.ts'
+      - name: Build and check Pages output
+        run: |
+          node --input-type=module <<'JS'
+          const url = process.env.VITE_SUPABASE_DATA_API_URL ?? ''
+          const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? ''
+          const issues = []
+
+          if (!url.trim()) {
+            issues.push('VITE_SUPABASE_DATA_API_URL 缺漏：請在 Repository variables 新增。')
+          } else if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/rest\/v1\/?$/i.test(url)) {
+            issues.push('VITE_SUPABASE_DATA_API_URL 格式錯誤：請填 https://專案代號.supabase.co/rest/v1，移除外層引號與空白。')
+          }
+
+          if (!key.trim()) {
+            issues.push('VITE_SUPABASE_PUBLISHABLE_KEY 缺漏：請在 Repository variables 新增。')
+          } else if (!/^sb_publishable_[^\s"']+$/.test(key)) {
+            issues.push('VITE_SUPABASE_PUBLISHABLE_KEY 格式錯誤：請填 sb_publishable_ 開頭的完整公開金鑰，移除外層引號與空白。')
+          }
+
+          for (const issue of issues) console.error(`::error::${issue}`)
+          if (issues.length > 0) process.exitCode = 1
+          JS
+          npm run build
+          test -f dist/index.html
+          test -f dist/404.html
+        env:
+          VITE_SUPABASE_DATA_API_URL: ${{ vars.VITE_SUPABASE_DATA_API_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
