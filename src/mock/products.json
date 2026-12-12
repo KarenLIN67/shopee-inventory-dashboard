@@ -1,0 +1,5 @@
+[
+  { "id": 101, "category_id": 1, "name": "USB-C 充電線", "sku": "00101", "price": 199, "stock": 3 },
+  { "id": 102, "category_id": 1, "name": "透明手機殼", "sku": "00102", "price": 299, "stock": 12 },
+  { "id": 103, "category_id": 2, "name": "氣泡防撞袋", "sku": "00103", "price": 20, "stock": 25 }
+]
