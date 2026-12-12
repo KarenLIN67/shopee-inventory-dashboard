@@ -1,20 +1,79 @@
+<script setup>
+  import { ref, watch } from 'vue'
+  import { useDisplay } from 'vuetify'
+
+  const { mdAndUp } = useDisplay()
+  const drawer = ref(mdAndUp.value)
+  const mainContent = ref(null)
+  const links = [
+    { title: '庫存總覽', icon: 'mdi-view-dashboard-outline', to: '/dashboard' },
+    { title: '商品列表', icon: 'mdi-package-variant-closed', to: '/products' },
+    { title: '商品分類', icon: 'mdi-shape-outline', to: '/categories' },
+    { title: '關於賣場', icon: 'mdi-information-outline', to: '/about' },
+  ]
+
+  watch(mdAndUp, desktop => {
+    drawer.value = desktop
+  })
+</script>
+
 <template>
   <v-app>
-    <v-app-bar title="青禾配件｜賣場庫存">
-      <v-btn to="/dashboard">總覽</v-btn>
-      <v-btn to="/products">商品</v-btn>
-      <v-btn to="/categories">分類</v-btn>
-      <v-btn to="/about">關於</v-btn>
+    <a
+      class="skip-link"
+      href="#main-content"
+      @click.prevent="mainContent?.focus()"
+    >
+      跳至主要內容
+    </a>
 
-      <v-btn to="/contact">聯絡</v-btn>
+    <v-app-bar title="青禾配件｜賣場庫存">
+      <template v-if="!mdAndUp" #prepend>
+        <v-app-bar-nav-icon
+          :aria-expanded="drawer"
+          :aria-label="drawer ? '關閉導覽' : '開啟導覽'"
+          @click="drawer = !drawer"
+        />
+      </template>
     </v-app-bar>
 
+    <v-navigation-drawer v-model="drawer" :permanent="mdAndUp" :temporary="!mdAndUp">
+      <v-list aria-label="主要導覽" nav>
+        <v-list-item
+          v-for="link in links"
+          :key="link.to"
+          color="primary"
+          :prepend-icon="link.icon"
+          :title="link.title"
+          :to="link.to"
+          @click="!mdAndUp && (drawer = false)"
+        />
+      </v-list>
+    </v-navigation-drawer>
+
     <v-main>
-      <router-view />
+      <div id="main-content" ref="mainContent" tabindex="-1">
+        <v-container class="py-6">
+          <router-view />
+        </v-container>
+      </div>
     </v-main>
   </v-app>
 </template>
 
-<script setup>
-  //
-</script>
+<style scoped>
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    z-index: 3000;
+    padding: 0.5rem 1rem;
+    background: rgb(var(--v-theme-surface));
+    color: rgb(var(--v-theme-on-surface));
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+</style>
