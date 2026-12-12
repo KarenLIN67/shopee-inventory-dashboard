@@ -4,6 +4,7 @@ import Vue from '@vitejs/plugin-vue'
 import Fonts from 'unplugin-fonts/vite'
 import { defineConfig } from 'vite'
 import Vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
+import lessonToken from './src/scripts/dev-token-plugin.mjs'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -25,7 +26,7 @@ export default defineConfig({
         },
       ],
     },
-  })],
+  }), lessonToken()],
   define: { 'process.env': {} },
   resolve: {
     alias: {

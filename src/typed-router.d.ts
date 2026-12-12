@@ -52,6 +52,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/api-practice': RouteRecordInfo<
+      '/api-practice',
+      '/api-practice',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/categories': RouteRecordInfo<
       '/categories',
       '/categories',
@@ -119,6 +126,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/about.vue': {
       routes:
         | '/about'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/api-practice.vue': {
+      routes:
+        | '/api-practice'
       views:
         | never
       pathParamNames:

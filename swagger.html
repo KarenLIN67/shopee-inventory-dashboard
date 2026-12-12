@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>庫存教學 API · Swagger UI</title>
+    </head>
+    <body>
+        <div id="swagger-ui"></div>
+        <script type="module">
+            import SwaggerUIBundle from 'swagger-ui-dist/swagger-ui-bundle.js'
+            import 'swagger-ui-dist/swagger-ui.css'
+
+            SwaggerUIBundle({
+                url: '/openapi.yaml',
+                dom_id: '#swagger-ui',
+                persistAuthorization: false,
+                validatorUrl: null,
+            })
+        </script>
+    </body>
+</html>

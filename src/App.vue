@@ -10,6 +10,7 @@
     { title: '商品列表', icon: 'mdi-package-variant-closed', to: '/products' },
     { title: '商品分類', icon: 'mdi-shape-outline', to: '/categories' },
     { title: '關於賣場', icon: 'mdi-information-outline', to: '/about' },
+    { title: 'API 操作卡', icon: 'mdi-api', to: '/api-practice' },
   ]
 
   watch(mdAndUp, desktop => {
