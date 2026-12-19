@@ -73,6 +73,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/course-admin': RouteRecordInfo<
+      '/course-admin',
+      '/course-admin',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/dashboard': RouteRecordInfo<
       '/dashboard',
       '/dashboard',
@@ -83,6 +90,13 @@ declare module 'vue-router/auto-routes' {
     '/login': RouteRecordInfo<
       '/login',
       '/login',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/permissions': RouteRecordInfo<
+      '/permissions',
+      '/permissions',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -169,6 +183,14 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'src/pages/course-admin.vue': {
+      routes:
+        | '/course-admin'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/dashboard.vue': {
       routes:
         | '/dashboard'
@@ -180,6 +202,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/login.vue': {
       routes:
         | '/login'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/permissions.vue': {
+      routes:
+        | '/permissions'
       views:
         | never
       pathParamNames:

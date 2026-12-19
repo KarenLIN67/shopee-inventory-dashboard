@@ -1,13 +1,20 @@
 <script setup>
     import { storeToRefs } from 'pinia'
-    import { ref } from 'vue'
-    import { useRouter } from 'vue-router'
+    import { ref, watch } from 'vue'
+    import { useRoute, useRouter } from 'vue-router'
     import { useAuthStore } from '@/stores/auth.js'
 
     const auth = useAuthStore()
     const { userId, pending } = storeToRefs(auth)
     const router = useRouter()
+    const route = useRoute()
     const message = ref('')
+
+    watch(userId, (current, previous) => {
+        if (!current && previous && !pending.value) {
+            void router.replace({ path: '/login', query: { next: route.fullPath } })
+        }
+    })
 
     async function logout() {
         message.value = ''

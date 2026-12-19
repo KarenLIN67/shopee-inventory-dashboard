@@ -18,7 +18,7 @@
         try {
             await auth.signIn(email.value.trim(), password.value)
             const next = route.query.next
-            const destination = typeof next === 'string' && /^\/(?:dashboard|categories|products)(?:[/?#]|$)/.test(next)
+            const destination = typeof next === 'string' && /^\/(?:dashboard|categories|products|permissions|course-admin)(?:[/?#]|$)/.test(next)
                 && !next.includes('\\') ? next : '/products'
             await router.replace(destination)
         } catch (error) {
