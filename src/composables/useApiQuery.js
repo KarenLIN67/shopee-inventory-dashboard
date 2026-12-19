@@ -2,7 +2,7 @@ import { onMounted, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { useSandbox } from '@/composables/useSandbox.js'
 
 export function useApiQuery(load, queryKey) {
-    const { token } = useSandbox()
+    const { token, userId } = useSandbox()
     const data = shallowRef(null)
     const loading = ref(false)
     const error = ref('')
@@ -32,8 +32,8 @@ export function useApiQuery(load, queryKey) {
     }
 
     onMounted(reload)
-    watch(queryKey ? [token, queryKey] : token, reload)
+    watch(queryKey ? [userId, queryKey] : userId, reload, { flush: 'sync' })
     onScopeDispose(() => active?.abort())
 
-    return { token, data, loading, error, reload }
+    return { token, userId, data, loading, error, reload }
 }

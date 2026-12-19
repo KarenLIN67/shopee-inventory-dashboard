@@ -5,7 +5,7 @@ import { useSandbox } from '@/composables/useSandbox.js'
 import { isLowStock } from '@/composables/useStaticInventory.js'
 
 export const useInventoryStore = defineStore('inventory', () => {
-    const { token } = useSandbox()
+    const { token, userId } = useSandbox()
     const products = shallowRef([])
     const categories = shallowRef([])
     const status = ref('idle')
@@ -74,7 +74,7 @@ export const useInventoryStore = defineStore('inventory', () => {
         return mutate((activeToken, signal) => deleteProduct(activeToken, id, signal))
     }
 
-    watch(token, () => {
+    watch(userId, () => {
         activeMutation?.abort()
         activeMutation = undefined
         saving.value = false

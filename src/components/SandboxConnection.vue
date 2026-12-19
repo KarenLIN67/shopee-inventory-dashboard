@@ -1,38 +1,34 @@
 <script setup>
+    import { storeToRefs } from 'pinia'
     import { ref } from 'vue'
-    import { useSandbox } from '@/composables/useSandbox.js'
+    import { useRouter } from 'vue-router'
+    import { useAuthStore } from '@/stores/auth.js'
 
-    const { token, connect, disconnect } = useSandbox()
-    const draft = ref('')
+    const auth = useAuthStore()
+    const { userId, pending } = storeToRefs(auth)
+    const router = useRouter()
     const message = ref('')
 
-    function submit() {
-        if (!connect(draft.value)) {
-            message.value = '請貼上 Ch04 取得的使用者 access token。'
-            return
-        }
-        draft.value = ''
+    async function logout() {
         message.value = ''
+        try {
+            await auth.signOut()
+            await router.replace('/login')
+        } catch (error) {
+            message.value = error.message
+        }
     }
 </script>
 
 <template>
     <div class="mb-4">
-        <form v-if="!token" @submit.prevent="submit">
-            <v-text-field
-                v-model="draft"
-                autocomplete="off"
-                :error-messages="message"
-                label="沙箱 access token"
-                type="password"
-            />
-
-            <v-btn color="primary" type="submit">連線沙箱</v-btn>
-        </form>
-
-        <div v-else class="d-flex align-center ga-2">
-            <span>已設定沙箱 token</span>
-            <v-btn size="small" variant="text" @click="disconnect">中斷連線</v-btn>
+        <div v-if="userId" class="d-flex align-center ga-2">
+            <span>已登入</span>
+            <v-btn :disabled="pending" size="small" variant="text" @click="logout">登出</v-btn>
         </div>
+
+        <v-btn v-else to="/login" variant="text">前往登入</v-btn>
+
+        <v-alert v-if="message" role="alert" type="error" variant="tonal">{{ message }}</v-alert>
     </div>
 </template>
